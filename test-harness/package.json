@@ -1,0 +1,16 @@
+{
+  "name": "surecart-e2e-test",
+  "version": "1.0.0",
+  "description": "E2E test harness for SureCart SetupIntent flow",
+  "type": "module",
+  "scripts": {
+    "start": "node test-harness.js",
+    "verify": "node test-harness.js verify-env",
+    "create-products": "node test-harness.js create-products"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "node-fetch": "^3.3.2",
+    "stripe": "^15.9.0"
+  }
+}
