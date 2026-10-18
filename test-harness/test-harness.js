@@ -92,7 +92,10 @@ async function verifyEnvironment() {
   const stripeAccount = await stripe.accounts.retrieve();
   log('Stripe account verified', { 
     id: stripeAccount.id, 
-    testMode: stripeAccount.charges_enabled 
+    mode: stripeAccount.mode,
+    charges_enabled: stripeAccount.charges_enabled,
+    payouts_enabled: stripeAccount.payouts_enabled,
+    requirements: stripeAccount.requirements?.currently_due,
   });
   
   // Verify SureCart API key
@@ -101,6 +104,30 @@ async function verifyEnvironment() {
     throw new Error(`SureCart API key invalid or insufficient permissions: ${response.status}`);
   }
   log('SureCart API key verified');
+  
+  // Check account configuration
+  const accountResponse = await surecartRequest('GET', '/account');
+  if (accountResponse.ok) {
+    const accountData = accountResponse.data;
+    log('Account configuration', {
+      currency: accountData.currency,
+      name: accountData.name,
+    });
+  }
+  
+  // Check available processors
+  const processorsResponse = await surecartRequest('GET', '/processors');
+  if (processorsResponse.ok) {
+    const processors = processorsResponse.data.processors || processorsResponse.data.data || [];
+    log('Available processors', processors.map(p => ({
+      id: p.id,
+      type: p.processor_type,
+      enabled: p.enabled,
+      live_mode: p.live_mode,
+      recurring_enabled: p.recurring_enabled,
+      processor_data: p.processor_data ? 'present' : 'missing',
+    })));
+  }
   
   return true;
 }
@@ -214,7 +241,7 @@ SURECART_UPSELL_1_PRICE_ID=${upsell1PriceId}
 SURECART_UPSELL_2_PRICE_ID=${upsell2PriceId}
 `;
   
-  fs.writeFileSyncSync('.env', envContent);
+  fs.writeFileSync('.env', envContent);
   log('Credentials saved to .env file');
   
   return {
@@ -279,14 +306,37 @@ async function createDraftCheckout() {
 async function createSetupIntent() {
   log('=== Creating SetupIntent ===');
   
+  // Get account info for currency
+  const accountResponse = await surecartRequest('GET', '/account');
+  const accountCurrency = accountResponse.ok ? (accountResponse.data.currency || 'usd') : 'usd';
+  
+  // Get processor ID
+  const processorsResponse = await surecartRequest('GET', '/processors');
+  let processorId = null;
+  if (processorsResponse.ok) {
+    const processors = processorsResponse.data.processors || processorsResponse.data.data || [];
+    const stripeProcessor = processors.find(p => p.processor_type === 'stripe' && p.enabled);
+    processorId = stripeProcessor?.id;
+  }
+  
+  log('Using currency', { currency: accountCurrency });
+  if (processorId) {
+    log('Using processor', { processorId });
+  }
+  
+  // SureCart API requires payment_intent wrapper with currency and processor
   const response = await surecartRequest('POST', '/payment_intents', {
-    customer: testResults.customerId,
-    type: 'setup',
-    payment_method_types: ['card'],
+    payment_intent: {
+      customer: testResults.customerId,
+      currency: accountCurrency,
+      processor: processorId,
+    },
   });
   
   if (!response.ok) {
-    throw new Error(`Failed to create SetupIntent: ${JSON.stringify(response.data)}`);
+    const errorData = response.data;
+    
+    throw new Error(`Failed to create SetupIntent: ${JSON.stringify(errorData)}`);
   }
   
   const intentData = response.data.payment_intent || response.data;
