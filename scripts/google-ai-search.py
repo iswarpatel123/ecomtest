@@ -21,7 +21,7 @@ env_path = root_dir / ".env"
 if env_path.exists():
     load_dotenv(dotenv_path=env_path)
 
-def ask_gemini_with_search(query: str):
+def ask_gemini_with_search(query: str, output: str | None = None, model: str = "gemma-4-26b-a4b-it"):
     # 1. Initialize the client. It automatically grabs GEMINI_API_KEY from your environment.
     client = genai.Client()
 
@@ -31,11 +31,12 @@ def ask_gemini_with_search(query: str):
 
     print("\nSearching Google and generating answer...")
     print(f"Query: {query}")
+    query = query + " Use web search"
 
     try:
         # 2. Call the API using the standard flash model and enable Google Search grounding
         response = client.models.generate_content(
-            model="gemma-4-26b-a4b-it",
+            model=model,
             contents=query,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())],
@@ -49,16 +50,30 @@ def ask_gemini_with_search(query: str):
         print(f"AI ANSWER:\n{response.text}")
         print("="*40)
 
+        if output:
+            import json
+            with open(output, "w", encoding="utf-8") as f:
+                json.dump({"query": query, "answer": response.text}, f, indent=2, ensure_ascii=False)
+            print(f"\n[+] Saved answer to {output}")
+        return response.text
+
     except Exception as e:
         print(f"\nAn error occurred: {e}")
         import traceback
         traceback.print_exc()
 
 if __name__ == "__main__":
-    # Accept query as a command-line argument; if none provided, prompt the user.
-    if len(sys.argv) > 1:
-        query = " ".join(sys.argv[1:])
+    import argparse
+    parser = argparse.ArgumentParser(description="Gemini AI web search with Google grounding")
+    parser.add_argument("query", nargs="*", help="Search query")
+    parser.add_argument("--output", help="Optional JSON file to save the answer (for agent chaining)")
+    parser.add_argument("--model", default="gemma-4-26b-a4b-it", help="Gemini model name")
+    args = parser.parse_args()
+
+    if args.query:
+        # Strip a trailing --output value already handled by argparse; join the rest
+        query = " ".join(args.query)
     else:
         query = input("Enter search query for Gemini: ")
 
-    ask_gemini_with_search(query)
+    ask_gemini_with_search(query, output=args.output, model=args.model)

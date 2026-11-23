@@ -1,0 +1,19 @@
+{
+  "query": "open source Reddit scraper API PRAW scrape subreddit posts comments python library",
+  "output": {
+    "package": "praw",
+    "purpose": "Open-source Python wrapper for Reddit’s authenticated Data API; supports subreddit listings, posts/submissions, comments, comment trees, and live submission/comment streams.",
+    "best_choice": "Choose PRAW for a maintained, official-API-based Python scraper. Choose Async PRAW for asyncio, and choose a direct public-endpoint extractor only for small, public, non-production experiments where its access and policy limitations are acceptable.",
+    "alternatives": [
+      "Async PRAW — asynchronous PRAW-compatible client for asyncio applications.",
+      "RedditWarp — typed synchronous/asynchronous Reddit API wrapper with comment-tree and pagination utilities.",
+      "REDD — MIT-licensed async-ready extractor using Reddit’s public JSON endpoints, with no API keys according to its project documentation."
+    ],
+    "installation": "pip install praw",
+    "scrape_example": "import praw\n\nreddit = praw.Reddit(\n    client_id=\"CLIENT_ID\",\n    client_secret=\"CLIENT_SECRET\",\n    user_agent=\"my-scraper/1.0 (by u/USERNAME)\",\n)\n\nsubreddit = reddit.subreddit(\"python\")\nfor submission in subreddit.hot(limit=10):\n    print(submission.id, submission.title)\n    submission.comments.replace_more(limit=None)\n    for comment in submission.comments.list():\n        print(comment.body)",
+    "important_limit": "PRAW is preferable to an unauthenticated HTML/JSON scraper for a production integration, but retrieving complete large comment trees can require many additional API requests; deleted, removed, or spam comments may not be returned.",
+    "api_requirements": "PRAW requires a Reddit account, a registered OAuth application/client credentials, and a descriptive User-Agent. Reddit’s current Data API guidance says clients must authenticate with a registered OAuth token and may be throttled or blocked without OAuth.",
+    "comment_handling": "Use submission.comments.replace_more(limit=None) followed by submission.comments.list() to flatten the comment tree; use limit=0 when you want to remove unresolved “MoreComments” entries without fetching them.",
+    "recommended_library": "PRAW"
+  }
+}

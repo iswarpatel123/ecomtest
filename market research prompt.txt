@@ -1,0 +1,34 @@
+This is a throwaway repo, no need to read or understand any unnecessary code if not needed. We are building e2e dropship market and competitor research workflow below that AI agent can independently execute. Goal is to run the workflow below and improvise it with a few runs. Suggest ways to improve. Workflow should be generic and not tied to any specific product market or persona
+lets take earplugs as example. Tons of brands in this market eg loop earplugs  
+ 
+Tools available
+
+Get brands and ads
+ @scripts/competitor_pipeline.py to find brands and ads.
+Usage python3 scripts/competitor_pipeline.py --niche "earplugs" --output earplugs_discovery.json
+metaadscollector to scrape meta ads library
+usage @metaadscollector.txt 
+
+Web Search & Answer
+@scripts/google-ai-search.py "list top brands for earplugs" (AI answer using web)
+keenable search "list top brands for earplugs" (Web search only)
+@scripts/exa-search.py "find FB Page ID for Loop earplugs" (Only use when Google doesn't work or give reliable answer. eg. Google can't find Fb Page IDs)
+
+Scraping ad landing pages and search results URLs
+keenable fetch URL
+ketch scrape URL
+
+
+Notes
+* competitor_pipeline sometimes matches brand to wrong FB Page ID
+* Brands may or may not run ads from their official FB Page. They can use custom pages for running ads, influencer pages, etc. Hence Searching metaadscollector with brand's official page ID may not work, but still works for lots of brands
+
+Work
+* Scrape all winning active ads for the product running for 30+ days.
+* Read all ad details including text, headline,
+
+Generate report
+* Start with a dropship product
+* Find all Ad angles from the ads, your own knowledge (and web search if needed). Ad angle is defined as its own buyer persona/problem/desire. Targeting a new persona with the same problem can also be an ad angle if it requires new kinds of ads, hooks etc
+* For each ad angle, rate competition out of 5, confidence out of 5 on if running ads with this angle will be profitable and why
+* Link winnings ads for each angle . either file link, or ad ids. These will be later used to create our own ads

@@ -1,0 +1,41 @@
+
+=== clean ===
+slots : C:\Users\User\Projects\ecomtest\ads\slots\clean.example.json
+html  : C:\Users\User\Projects\ecomtest\ads\out\clean.final.html
+png   : C:\Users\User\Projects\ecomtest\ads\out\clean-1080x1080.png (1080x1080, 1105KB) OK
+  [pass] canvas-1080x1080 — 1080x1080
+  [pass] bg-image-loaded — naturalWidth=8192
+  [pass] bg-covers-canvas — {"x":0,"y":0,"w":1080,"h":1080}
+  [pass] no-cta-in-creative — creative must not contain CTA/headline buttons — those are Meta fields
+  [pass] no-text-in-creative — clean creative carries zero in-image text
+QA: PASS
+
+=== circle-inset ===
+slots : C:\Users\User\Projects\ecomtest\ads\slots\circle-inset.example.json
+html  : C:\Users\User\Projects\ecomtest\ads\out\circle-inset.final.html
+png   : C:\Users\User\Projects\ecomtest\ads\out\circle-inset-1080x1080.png (1080x1080, 1095KB) OK
+  [pass] canvas-1080x1080 — 1080x1080
+  [pass] bg-image-loaded — naturalWidth=8192
+  [pass] inset-image-loaded — naturalWidth=1920
+  [pass] inset-inside-canvas — {"x":72,"y":708,"w":300,"h":300}
+  [pass] inset-is-circle — 300x300
+  [pass] inset-border-radius-50pct — 50%
+  [pass] inset-safe-margin — margin=72px (min 48)
+  [pass] inset-bottom-margin — bottom=72px
+  [pass] no-cta-in-creative — creative must not contain CTA/headline buttons — those are Meta fields
+  [pass] no-text-in-creative — photo-only creative carries zero in-image text
+QA: PASS
+
+=== postit ===
+slots : C:\Users\User\Projects\ecomtest\ads\slots\postit.example.json
+html  : C:\Users\User\Projects\ecomtest\ads\out\postit.final.html
+png   : C:\Users\User\Projects\ecomtest\ads\out\postit-1080x1080.png (1080x1080, 321KB) OK
+  [pass] canvas-1080x1080 — 1080x1080
+  [pass] line-count-2-to-7 — count=5
+  [pass] bullets-fit — 5 lines sizes=[58,58,58,58,58] ok
+  [pass] list-inside-pad — listBottom=889 padBottom=970
+  [pass] bullets-readable — smallest=58px (min 34)
+  [pass] content-margins — {"x":120,"y":130,"w":840,"h":840}
+  [pass] title-fits — fontSize=68px
+  [pass] no-cta-in-creative — creative must not contain CTA/headline buttons — those are Meta fields
+QA: PASS

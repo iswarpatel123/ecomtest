@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!--
+  Template: postit (standalone)
+  The creative IS the sticky note, full-bleed: handwritten bullet list,
+  like a real note stuck to the fridge. NO photo background, NO CTA button,
+  NO badges. Meta primary text / headline / CTA live OUTSIDE this image.
+  Slots: { title, lines: string[2..7], footer }
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; }
+  #ad-canvas {
+    width: 1080px; height: 1080px; position: relative; overflow: hidden;
+    font-family: "Segoe Print", "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive;
+    background: linear-gradient(175deg, #ffe45e 0%, #ffdf4d 55%, #ffd83b 100%);
+  }
+  /* sticky strip along the top edge */
+  #ad-canvas .strip {
+    position: absolute; top: 0; left: 0; right: 0; height: 120px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.10), transparent);
+  }
+  /* soft edge shading so it reads as paper, not a flat rect */
+  #ad-canvas .shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 68%, rgba(120,70,0,0.14) 100%);
+  }
+  .pad { position: absolute; inset: 130px 120px 110px 120px; display: flex; flex-direction: column; }
+  .note-title {
+    font-size: 68px; line-height: 1.4; font-weight: 700; color: #20306b;
+    height: 160px; overflow: hidden; margin-bottom: 24px;
+  }
+  ul.note-lines { list-style: none; flex: 0 1 auto; }
+  ul.note-lines li {
+    display: flex; align-items: flex-start; gap: 26px;
+    font-size: 58px; line-height: 1.5; color: #20306b; font-weight: 700;
+    margin-bottom: 28px;
+  }
+  ul.note-lines li .tick {
+    flex: 0 0 auto; width: 84px; height: 84px; margin-top: 6px;
+    border: 7px solid #20306b; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; line-height: 1;
+  }
+  ul.note-lines li .txt { overflow: hidden; flex: 1 1 0; min-width: 0; }
+  .note-footer {
+    margin-top: auto; text-align: right; line-height: 1.4;
+    font-size: 48px; color: #3a4a8c; height: 90px; overflow: hidden;
+  }
+  #qa-output { font: 14px/1.5 monospace; white-space: pre-wrap; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="ad-canvas">
+  <div class="strip"></div>
+  <div class="pad" id="pad">
+    <div class="note-title" data-fit data-min="40" id="noteTitle"></div>
+    <ul class="note-lines" id="noteLines"></ul>
+    <div class="note-footer" data-fit data-min="30" id="noteFooter"></div>
+  </div>
+  <div class="shade"></div>
+</div>
+<!--SLOTS-->
+<script>
+(function () {
+  var SLOTS = window.SLOTS || {};
+  document.getElementById("noteTitle").textContent = SLOTS.title || "";
+  var ul = document.getElementById("noteLines");
+  (SLOTS.lines || []).forEach(function (line) {
+    var li = document.createElement("li");
+    var tick = document.createElement("span");
+    tick.className = "tick";
+    tick.textContent = "✓";
+    var txt = document.createElement("span");
+    txt.className = "txt";
+    txt.setAttribute("data-fit", "width");
+    txt.setAttribute("data-min", "34");
+    txt.textContent = line;
+    li.appendChild(tick);
+    li.appendChild(txt);
+    ul.appendChild(li);
+  });
+  document.getElementById("noteFooter").textContent = SLOTS.footer || "";
+
+  // shrink-to-fit with base-size reset, so re-fitting after fonts load is exact
+  // fit modes: "box" (fixed-height boxes: height or width overflow shrinks)
+  // vs "width" (auto-height wrapping text: only unwrappable width overflow shrinks;
+  // height never converges for handwriting fonts, so it is excluded)
+  function fitAll() {
+    document.querySelectorAll("[data-fit]").forEach(function (el) {
+      if (!el.getAttribute("data-base")) el.setAttribute("data-base", getComputedStyle(el).fontSize);
+      el.style.fontSize = el.getAttribute("data-base");
+      var size = parseFloat(el.style.fontSize);
+      var min = parseFloat(el.getAttribute("data-min") || "20");
+      var widthOnly = el.getAttribute("data-fit") === "width";
+      var guard = 60;
+      var over = function () {
+        return widthOnly
+          ? el.scrollWidth > el.clientWidth + 8
+          : (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2);
+      };
+      while (over() && size > min && guard-- > 0) {
+        size -= 2;
+        el.style.fontSize = size + "px";
+      }
+    });
+  }
+  fitAll();
+  // re-fit once real fonts arrive (also fixes the screenshot render path)
+  if (document.fonts && document.fonts.load) {
+    Promise.all([
+      document.fonts.load('58px "Segoe Print"').catch(function () {}),
+      document.fonts.load('58px "Comic Sans MS"').catch(function () {})
+    ]).then(function () { fitAll(); });
+  }
+
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("qa") !== "1") return;
+
+  function ready() {
+    var loads = [];
+    if (document.fonts && document.fonts.load) {
+      loads.push(document.fonts.load('58px "Segoe Print"').catch(function () {}));
+      loads.push(document.fonts.load('58px "Comic Sans MS"').catch(function () {}));
+    }
+    return Promise.all(loads)
+      .then(function () { return document.fonts ? document.fonts.ready : null; })
+      .catch(function () {});
+  }
+  function runQA() {
+    if (document.getElementById("qa-output")) return;
+    function rect(el) {
+      var r = el.getBoundingClientRect();
+      return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+    }
+    function inside(r, m) {
+      return r.x >= m && r.y >= m && r.x + r.w <= 1080 - m && r.y + r.h <= 1080 - m;
+    }
+    var checks = [];
+    function check(name, pass, detail) { checks.push({ name: name, pass: !!pass, detail: detail || "" }); }
+
+    var canvas = document.getElementById("ad-canvas");
+    var cr = rect(canvas);
+    check("canvas-1080x1080", cr.w === 1080 && cr.h === 1080, cr.w + "x" + cr.h);
+
+    var lines = SLOTS.lines || [];
+    check("line-count-2-to-7", lines.length >= 2 && lines.length <= 7, "count=" + lines.length);
+    var txts = ul.querySelectorAll(".txt");
+    var bad = [], minSize = 999, sizes = [];
+    txts.forEach(function (t, i) {
+      // bullet text wraps vertically by design — only unwrappable horizontal
+      // overflow clips (8px tolerance for handwriting glyph overhang)
+      var fs = Math.round(parseFloat(getComputedStyle(t).fontSize));
+      sizes.push(fs);
+      if (t.scrollWidth > t.clientWidth + 8) bad.push("line" + (i + 1) + ":+" + (t.scrollWidth - t.clientWidth) + "px@" + fs + "px");
+      minSize = Math.min(minSize, fs);
+    });
+    check("bullets-fit", bad.length === 0, txts.length + " lines sizes=[" + sizes.join(",") + "]" + (bad.length ? " OVERFLOW " + bad.join(", ") : " ok"));
+    var ulBottom = rect(ul).y + rect(ul).h;
+    var padBottom = rect(document.getElementById("pad")).y + rect(document.getElementById("pad")).h;
+    check("list-inside-pad", ulBottom <= padBottom + 4, "listBottom=" + ulBottom + " padBottom=" + padBottom);
+    check("bullets-readable", minSize >= 34, "smallest=" + minSize + "px (min 34)");
+    var pad = rect(document.getElementById("pad"));
+    check("content-margins", inside(pad, 80), JSON.stringify(pad));
+    var title = document.getElementById("noteTitle");
+    check("title-fits", title.scrollHeight <= title.clientHeight + 2, "fontSize=" + getComputedStyle(title).fontSize);
+    check("no-cta-in-creative", !document.querySelector("[data-cta], button, .cta"),
+      "creative must not contain CTA/headline buttons — those are Meta fields");
+
+    document.body.innerHTML = '<pre id="qa-output">' +
+      JSON.stringify({ template: "postit", pass: checks.every(function (c) { return c.pass; }), checks: checks }, null, 2) +
+      "</pre>";
+  }
+  window.addEventListener("load", function () { ready().then(function () { fitAll(); runQA(); }); });
+  ready().then(function () { setTimeout(function () { fitAll(); runQA(); }, 0); });
+})();
+</script>
+</body>
+</html>

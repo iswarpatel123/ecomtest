@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!--
+  Template: clean
+  Meta creative = pure image. NO headline, NO CTA button, NO text overlay.
+  Meta primary text / headline / CTA button live OUTSIDE this image.
+  Slots: { backgroundImage }
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: #111; }
+  #ad-canvas { width: 1080px; height: 1080px; position: relative; overflow: hidden; }
+  #ad-canvas img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  /* photographic vignette only — no UI, no text */
+  #ad-canvas .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.14) 100%);
+  }
+  #qa-output { font: 14px/1.5 monospace; white-space: pre-wrap; padding: 24px; }
+</style>
+</head>
+<body>
+<div id="ad-canvas">
+  <img class="bg" data-contained data-qa-img alt="ad background photo" />
+  <div class="vignette"></div>
+</div>
+<script>window.SLOTS={"backgroundImage":"thoughtful"};window.IMAGE_URLS={"postit":"file:///C:/Users/User/Projects/ecomtest/blank-postit.png","thoughtful":"file:///C:/Users/User/Projects/ecomtest/thoughtful-blonde-middle-aged-woman-ponders-something-keeps-hand-near-face-has-healthy-skin-minimal-makeup-makes-choice-wears-white-blouse-poses-indoor-blank-copy-space-your-promotion.jpg"};</script>
+<script>
+(function () {
+  var SLOTS = window.SLOTS || {};
+  function resolveImage(ref) {
+    return (window.IMAGE_URLS && window.IMAGE_URLS[ref]) || ref || "";
+  }
+  var bg = document.querySelector("img.bg");
+  if (SLOTS.backgroundImage) bg.src = resolveImage(SLOTS.backgroundImage);
+
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("qa") !== "1") return;
+
+  function ready() {
+    var imgs = Array.prototype.slice.call(document.images);
+    return Promise.all(imgs.map(function (img) {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      if (img.decode) return img.decode().catch(function () {});
+      return new Promise(function (res) {
+        img.addEventListener("load", res, { once: true });
+        img.addEventListener("error", res, { once: true });
+        setTimeout(res, 8000);
+      });
+    })).then(function () { return document.fonts ? document.fonts.ready : null; }).catch(function () {});
+  }
+  function runQA() {
+    if (document.getElementById("qa-output")) return;
+  function rect(el) {
+    var r = el.getBoundingClientRect();
+    return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) };
+  }
+  var checks = [];
+  function check(name, pass, detail) { checks.push({ name: name, pass: !!pass, detail: detail || "" }); }
+
+  var canvas = document.getElementById("ad-canvas");
+  var cr = rect(canvas);
+  check("canvas-1080x1080", cr.w === 1080 && cr.h === 1080, cr.w + "x" + cr.h);
+  check("bg-image-loaded", bg.complete && bg.naturalWidth > 0, "naturalWidth=" + bg.naturalWidth);
+  var br = rect(bg);
+  check("bg-covers-canvas", br.w === 1080 && br.h === 1080, JSON.stringify(br));
+  check("no-cta-in-creative", !document.querySelector("[data-cta], button, .cta"),
+    "creative must not contain CTA/headline buttons — those are Meta fields");
+  check("no-text-in-creative",
+    document.querySelectorAll("#ad-canvas p, #ad-canvas h1, #ad-canvas h2, #ad-canvas span").length === 0,
+    "clean creative carries zero in-image text");
+
+  document.body.innerHTML = '<pre id="qa-output">' +
+    JSON.stringify({ template: "clean", pass: checks.every(function (c) { return c.pass; }), checks: checks }, null, 2) +
+    "</pre>";
+  }
+  window.addEventListener("load", function () { ready().then(runQA); });
+  ready().then(function () { setTimeout(runQA, 0); });
+})();
+</script>
+</body>
+</html>

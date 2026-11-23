@@ -1,0 +1,113 @@
+# MetaAdsCollector Example Usage Reference. Library already installed
+
+# 1. Basic search by keyword
+python -m meta_ads_collector --query "nike" --country US --max-results 10 --output ads.csv
+# Collects up to 10 active Nike ads in the US and saves them to a CSV file.
+
+# 2. Search using exact phrase matching
+python -m meta_ads_collector --query "buy now" --search-type exact --output ads.json
+# Collects ads containing the exact keyword phrase and saves to JSON.
+
+# 3. Collect ads by Facebook page URL
+python -m meta_ads_collector --page-url "https://www.facebook.com/ads/library/?active_status=all&q=nike" --output page_ads.json
+# Collects ads directly from a specified Meta Ad Library page URL.
+
+# 4. Search for a page by name and collect its ads
+python -m meta_ads_collector --page-name "Nike" --output nike_page.json
+# Resolves a page name via typeahead and collects its active ads.
+
+# 5. Search for Facebook pages by name (typeahead)
+python -m meta_ads_collector --search-pages "Nike"
+# Prints matching Facebook page names and IDs, then exits.
+
+# 6. Filter by specific page IDs
+python -m meta_ads_collector --page-ids 15087023495 23563728372 --output specific_pages.csv
+# Collects ads exclusively from the specified list of Facebook page IDs.
+
+# 7. Collect political and issue ads
+python -m meta_ads_collector --country EG --ad-type political --output egypt_political.json
+# Collects political and issue ads for a specific country.
+
+# 8. Collect housing, employment, or credit ads
+python -m meta_ads_collector --query "apartment" --ad-type housing --output housing_ads.json
+# Collects specialized ads filtered by category (housing, employment, or credit).
+
+# 9. Include inactive ads
+python -m meta_ads_collector --query "sale" --status inactive --output inactive_ads.json
+# Collects inactive (paused or finished) ads instead of active ones.
+
+# 10. Filter by impression count range
+python -m meta_ads_collector --query "software" --min-impressions 1000 --max-impressions 50000 --output filtered_impressions.json
+# Filters collected ads client-side by upper/lower impression bounds.
+
+# 11. Filter by ad spend range
+python -m meta_ads_collector --query "crypto" --min-spend 500 --max-spend 10000 --output filtered_spend.json
+# Filters collected ads client-side by minimum and maximum ad spend.
+
+# 12. Filter by start date range
+python -m meta_ads_collector --query "discount" --start-date 2024-01-01 --end-date 2024-12-31 --output date_range.json
+# Restricts collection to ads starting within the specified date range.
+
+# 13. Filter by media type
+python -m meta_ads_collector --query "fitness" --media-type video --output video_ads.json
+# Filters collected ads by media content type (image, video, meme, none, all).
+
+# 14. Filter by publisher platforms and languages
+python -m meta_ads_collector --query "shoes" --publisher-platform facebook --language en --output platform_lang.json
+# Filters ads by delivery publisher platforms (e.g., facebook, instagram) and language codes.
+
+# 15. Export results to JSON format
+python -m meta_ads_collector --query "brand" --output ads.json
+# Saves collected ad records and metadata in standard JSON format.
+
+# 16. Export results to JSONL format
+python -m meta_ads_collector --query "brand" --output ads.jsonl
+# Saves collected ads as newline-delimited JSON records.
+
+# 17. Download ad media (images, videos, thumbnails)
+python -m meta_ads_collector --query "nike" --max-results 5 --download-media --media-dir ./media --output ads.json
+# Downloads associated ad media files into the specified directory during collection.
+
+# 18. Enrich ads with detailed snapshot data
+python -m meta_ads_collector --query "nike" --max-results 5 --enrich --output enriched_ads.json
+# Fetches additional transparency, audience, reach, and demographic details from the snapshot endpoint.
+
+# 19. Enable deduplication with state file
+python -m meta_ads_collector --query "nike" --state-file ads.sqlite --deduplicate --output ads.json
+# Tracks collected ad IDs in a SQLite state file to prevent duplicate records.
+
+# 20. Collect only ads newer than last run
+python -m meta_ads_collector --query "nike" --state-file ads.sqlite --since-last-run --output new_ads.json
+# Collects only newly observed ads added since the last execution stored in the state file.
+
+# 21. Send collected ads to a webhook URL
+python -m meta_ads_collector --query "nike" --webhook-url "https://example.com/webhook" --output ads.json
+# POSTs each collected ad as a JSON payload to the specified webhook URL.
+
+# 22. Use HTTP/HTTPS/SOCKS proxy
+python -m meta_ads_collector --query "nike" --proxy "host:port:user:pass" --output ads.json
+# Routes requests through a specified proxy server connection.
+
+# 23. Rotate proxies from a proxy file
+python -m meta_ads_collector --query "nike" --proxy-file proxies.txt --output ads.json
+# Rotates requests across multiple proxy servers listed one per line in a text file.
+
+# 24. Generate collection report and summary
+python -m meta_ads_collector --query "nike" --report --report-file report.json --output ads.json
+# Prints collection statistics to stdout and saves a JSON report file.
+
+# 25. Run verbose logging in JSON format
+python -m meta_ads_collector --query "nike" --verbose --log-format json --log-file collector.log --output ads.json
+# Enables verbose machine-readable JSON logging saved to a log file.
+
+# 26. Python API programmatic usage
+python -c 'from meta_ads_collector import MetaAdsCollector; c = MetaAdsCollector(); print(list(c.search(query="nike", country="US", max_results=1)))'
+# Runs programmatic ad collection directly inside a Python script or command.
+
+# 27. Discover MCP server capabilities
+python -m meta_ads_collector_mcp discover
+# Prints supported MCP server operations, schemas, and capabilities JSON.
+
+# 28. Run MCP background worker
+python -m meta_ads_collector_mcp worker
+# Starts the persistent background worker for handling scheduled monitoring and long-running MCP jobs.
