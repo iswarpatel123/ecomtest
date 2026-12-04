@@ -35,25 +35,31 @@ def ask_gemini_with_search(query: str, output: str | None = None, model: str = "
 
     try:
         # 2. Call the API using the standard flash model and enable Google Search grounding
-        response = client.models.generate_content(
+        # response = client.models.generate_content(
+        #     model=model,
+        #     contents=query,
+        #     config=types.GenerateContentConfig(
+        #         tools=[types.Tool(google_search=types.GoogleSearch())],
+        #     ),
+        # )
+
+        response = client.interactions.create(
             model=model,
-            contents=query,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-            ),
+            input= query,
+            tools=[{"type": "google_search"},{"type": "url_context"}]
         )
 
         # 3. Print the query back out and show the AI's final answered text
         print("\n" + "="*60)
         print(f"QUERY: {query}")
         print("="*60)
-        print(f"AI ANSWER:\n{response.text}")
+        print(f"AI ANSWER:\n{response.output_text}")
         print("="*40)
 
         if output:
             import json
             with open(output, "w", encoding="utf-8") as f:
-                json.dump({"query": query, "answer": response.text}, f, indent=2, ensure_ascii=False)
+                json.dump({"query": query, "answer": response.output_text}, f, indent=2, ensure_ascii=False)
             print(f"\n[+] Saved answer to {output}")
         return response.text
 
@@ -63,11 +69,12 @@ def ask_gemini_with_search(query: str, output: str | None = None, model: str = "
         traceback.print_exc()
 
 if __name__ == "__main__":
+    # gemma-4-26b-a4b-it
     import argparse
     parser = argparse.ArgumentParser(description="Gemini AI web search with Google grounding")
     parser.add_argument("query", nargs="*", help="Search query")
     parser.add_argument("--output", help="Optional JSON file to save the answer (for agent chaining)")
-    parser.add_argument("--model", default="gemma-4-26b-a4b-it", help="Gemini model name")
+    parser.add_argument("--model", default="gemma-4-31b-it", help="Gemini model name")
     args = parser.parse_args()
 
     if args.query:

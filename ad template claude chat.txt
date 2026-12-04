@@ -23,3 +23,8 @@ Final stack: local Playwright, a template registry with JSON slots, a render_ad(
 
 ad categories 
 image and text overlay at bottom, main image and another small circular shaped image as overlay, post it note with text
+
+PurePath  690682214118164  / ad  3039393752930780 , Honex  945981008608521  / ad  1332044855491213  + 2nd page  1155262701012872 , CALLIXE  100671036247649  / ad  993440536349782 , PipeTea funnel  866655706540346  / ad  2006807903279406  — check via  https://www.facebook.com/ads/library/?id=<ad_id> .
+
+https://www.youtube.com/shorts/ya-iN9OTyTY
+
