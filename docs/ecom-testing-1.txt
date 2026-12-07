@@ -1,0 +1,113 @@
+How to build a PROFITABLE ecom brand in 2027:
+
+Ecom is more accessible than ever.
+
+AI makes your statics, Claude does your research, and you can have a store and ads live in about a week.
+
+That's also why it's more competitive than ever.
+
+Everyone has the same tools now, so the brands that make money are the ones that do the basics best.
+
+The model:
+
+Find a proven product, build your own brand around it, run Meta first, and judge everything on profit instead of revenue.
+
+The product:
+
+- a young US brand scaling it, with 150 to 400 active ads, ideally around 6 months old
+- it solves a real problem or triggers an emotion
+- small and light, so shipping and margins hold up
+- an AOV of at least $60 to $65
+
+Skip gadgets, huge brands with thousands of ads, and supplements as your first brand.
+
+The market:
+
+Take a product that's proven in the US and launch it where nobody serves it yet.
+
+Canada, the UK and Australia first, then the Netherlands, Belgium and France.
+
+If a big competitor already sells it there, pick another market.
+
+If there are only small competitors, go for it.
+
+The customer:
+
+"Women 25 to 45" is a demographic, and Meta can't sell to a demographic.
+
+A persona is a situation: who they are, the problem, the moment it hits and what they feel.
+
+Find their real words on Reddit, in your competitors' 2 to 4 star Amazon reviews, in YouTube comments and in your own feedback forms.
+
+Then let Claude find the patterns and split them into 3 to 4 personas.
+
+You only need 1 or 2 winning personas to scale to $1M months.
+
+The numbers:
+
+Say your product sells for $50 and you keep $27 after product cost, shipping, fees and refunds.
+
+Your break-even ROAS is 1.85.
+
+Take off $3 per order for fixed costs and $8 for the profit you want, and your target CPA is $16, so your target ROAS is about 3.13.
+
+Then check your MER every week, because Ads Manager doesn't track every order.
+
+The store:
+
+Your product page has 1 job: answer every objection before the customer asks.
+
+Real photos, the main benefit above the fold, social proof, honest shipping times, a guarantee and an FAQ from real questions.
+
+And the first thing on the page should say the same thing as the hook of your ad.
+
+The creatives:
+
+Take a proven competitor ad and build 3 versions:
+
+- 1 with only the B-rolls swapped for your product
+- 1 with the same script and new visuals
+- 1 with the script rewritten in the same structure
+
+Then lock the angle that works and change the format, awareness stage and avatar.
+
+3 of each gives you 27 ads from 1 angle.
+
+Aim for 70 to 80% iterations, and put the visual proof of your main claim in the first 3 seconds.
+
+The testing:
+
+1 CBO, 5 ad sets (3 top, 1 middle, 1 bottom of funnel), 3 ads each, around €100 a day.
+
+Every ad needs a 1 sentence reason for existing.
+
+Kill ads after 3 days with no traction, judge the rest after 7, and kill anything with no sales after €300 to €400.
+
+Launch new concepts on Tuesday and Friday.
+
+The scaling:
+
+Move winners into their own scaling campaign with the Post ID, and keep testing at 15 to 20% of that budget.
+
+Don't kill your biggest spender just because a smaller ad shows a higher ROAS.
+
+The AOV:
+
+Your CPA has a floor, but your AOV doesn't.
+
+- bundles where buying more is the obvious choice
+- an upsell on the thank you page
+- shipping protection in checkout
+- a free shipping threshold just above your AOV
+
+And if email brings in only around 10% of your revenue, that's way too low.
+
+The backend:
+
+- stock at a 3PL in China, with extra before Chinese New Year (February 6, 2027)
+- real delivery times on your product and shipping pages
+- customer service outsourced early, answering fast
+- feedback forms after purchase and delivery, with the top 3 complaints fixed every week
+- backup ad accounts and a backup supplier
+
+source https://x.com/GlennNieuwenh/status/2127055077630169219

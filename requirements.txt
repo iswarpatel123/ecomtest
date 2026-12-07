@@ -11,14 +11,14 @@ my-fake-useragent==0.2.1
 # scripts/amazon_scrape.py
 amzpy==1.0.0
 
-# scripts/exa-search.py, scripts/google-ai-search.py, scripts/google-ai-search2.py,
+# scripts/exa-search.py, scripts/google-ai-search.py,
 # scripts/google-research.py, scripts/reddit_scrape.py (.env loading)
 python-dotenv==1.2.4
 
 # scripts/exa-search.py
 exa-py==2.28.0
 
-# scripts/google-ai-search.py, scripts/google-ai-search2.py, scripts/google-research.py
+# scripts/google-ai-search.py, scripts/google-research.py
 google-genai
 
 # scripts/filter_ads.py, scripts/harvest_filtered.py (only needed with --llm)
