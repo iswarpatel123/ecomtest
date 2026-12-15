@@ -1,8 +1,0 @@
-# Environment
-.env
-
-# Dependencies
-node_modules
-
-# Test outputs
-test-results.json

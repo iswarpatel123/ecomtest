@@ -1,37 +1,39 @@
-dist
-.wrangler
-.output
-.vercel
-.netlify
-.vinxi
-app.config.timestamp_*.js
-
-# Environment
-.env
-.env*.local
-
-# dependencies
-/node_modules
-
-# IDEs and editors
-/.idea
-.project
-.classpath
-*.launch
-.settings/
-
-# Python
+# Python bytecode and caches — never commit (covers scripts/, modal-mobile/, etc.)
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
 venv/
 .venv/
+env/
+ENV/
 
-# Temp
-gitignore
+# Node dependencies (root and nested, e.g. test-harness)
+node_modules/
+**/node_modules/
 
-# Test harness
-test-harness/node_modules
-test-harness/.env
+# Build outputs
+dist/
+.out/
+.wrangler/
+.vercel/
+.netlify/
+.vinxi/
+app.config.timestamp_*.js
+
+# Environment (keep .env.example tracked)
+.env
+.env.*
+!.env.example
 
 # Run artifacts (recreated by the pipeline; never commit raw pulls)
 finder_parts/
@@ -42,6 +44,11 @@ candidate_pool.*
 ranked_candidates.*
 young_stores.*
 _smoke_*
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
 
 # System Files
 .DS_Store

@@ -21,11 +21,12 @@ Repo layout (scripts grouped by source):
 
 ```
 scripts/young_stores/   this pipeline (finder + ranker)
+scripts/market_research/ dropship agent research: competitor_pipeline, filter_ads, harvest_filtered, analyze_winners
 scripts/amazon/         amazon_reviews, amazon_scrape, mrlong scraper
 scripts/reddit/         reddit_scrape
 scripts/ads/            ad creative templates + renderer
-scripts/*.py            research helpers: competitor_pipeline, google-ai-search,
-                        google-research, exa-search, filter_ads, harvest_filtered
+scripts/*.py            generic research helpers: google-ai-search,
+                        google-research, exa-search
 config/scoring.json     ranking weights and cutoffs
 ```
 
@@ -120,7 +121,7 @@ stale JSON can never be read as fresh data.
 ```
 venv/bin/python scripts/young_stores/rank_candidates.py --pool candidate_pool.json
 venv/bin/python scripts/young_stores/rank_candidates.py --outcomes decisions.csv --apply
-venv/bin/python scripts/young_stores/rank_candidates.py --dir "verify_parts/*.json"   # offline
+venv/bin/python scripts/young_stores/rank_candidates.py --dir "finder_parts/pages/*.json"   # offline (verify_parts removed)
 ```
 
 All signals are **percentiles inside the current pool**, so a 30-ad brand and a
@@ -259,14 +260,16 @@ real test results, not trusted as fixed.
 |---|---|
 | `scripts/amazon/*` | stage-3 evidence: reviews, pricing, persona language. Not wired into the pipeline yet. |
 | `scripts/reddit/reddit_scrape.py` | stage-3 evidence: customer language / persona mining. |
-| `scripts/competitor_pipeline.py` | stage-3 brand discovery via a third-party API. **Has a hardcoded session cookie — move it to `.env` before use.** |
-| `scripts/google-ai-search.py`, `scripts/exa-search.py`, `scripts/google-research.py` | grounded research for finalists only. |
-| `scripts/filter_ads.py`, `scripts/harvest_filtered.py` | dedupe/denoise for raw keyword harvests (see `MARKET_RESEARCH_AGENT.md`). |
+| `scripts/market_research/competitor_pipeline.py` | stage-3 brand discovery via a third-party API. **Has a hardcoded session cookie — move it to `.env` before use.** |
+| `scripts/google-ai-search.py`, `scripts/exa-search.py`, `scripts/google-research.py` | generic grounded research helpers. |
+| `scripts/market_research/filter_ads.py`, `scripts/market_research/harvest_filtered.py` | dedupe/denoise for raw keyword harvests (see `MARKET_RESEARCH_AGENT.md`). |
 | `scripts/ads/*` | creative rendering; unrelated to discovery. |
 
-`verify_parts/`, `sweep_wide.json` and the other raw pulls are **not tracked** any
+`sweep_wide.json` and the other raw pulls are **not tracked** any
 more (see `.gitignore`); they remain on disk as offline fixtures for the ranker's
-`--dir` mode.
+`--dir` mode. Note that `verify_parts/` was removed as it was only a default
+fallback folder; any directory with compatible JSON files can be used with
+`--dir` instead.
 
 ---
 

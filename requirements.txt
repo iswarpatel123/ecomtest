@@ -2,7 +2,7 @@
 # Generated from actual imports found in the repo. Pinned to versions in venv.
 # Install with: pip install -r requirements.txt
 
-# scripts/amazon_reviews.py, scripts/competitor_pipeline.py (HTTP + HTML parsing)
+# scripts/amazon_reviews.py, scripts/market_research/competitor_pipeline.py (HTTP + HTML parsing)
 requests==2.34.2
 beautifulsoup4==4.15.0
 # scripts/amazon_reviews.py (optional UA rotation; script falls back to a static UA without it)
@@ -21,16 +21,16 @@ exa-py==2.28.0
 # scripts/google-ai-search.py, scripts/google-research.py
 google-genai
 
-# scripts/filter_ads.py, scripts/harvest_filtered.py (only needed with --llm)
+# scripts/market_research/filter_ads.py, scripts/market_research/harvest_filtered.py (only needed with --llm)
 openai==3.51.0
 
-# scripts/harvest_filtered.py (Meta Ad Library collector)
+# scripts/market_research/harvest_filtered.py (Meta Ad Library collector)
 meta-ads-collector==1.7.2
 
 # scripts/reddit_scrape.py
 praw==8.0.3
 
-# analyze_winners.py (repo root)
+# scripts/market_research/analyze_winners.py
 pandas==3.1.1
 
 # test_competitors.py (repo root, Google Ads Transparency MCP test)

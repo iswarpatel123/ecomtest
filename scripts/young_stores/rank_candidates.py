@@ -175,7 +175,7 @@ def main():
     ap = argparse.ArgumentParser(description="Relative scaling ranker (no ad ceiling)")
     ap.add_argument("--pool", help="candidate_pool.json from find_young_stores.py")
     ap.add_argument("--dir", nargs="+",
-                    default=["finder_parts/pages/*.json", "verify_parts/*.json"],
+                    default=["finder_parts/pages/*.json"],
                     help="Fallback: cached page pulls to rank directly")
     ap.add_argument("--out", default="ranked_candidates", help="Output basename")
     ap.add_argument("--config", default=str(ROOT / "config" / "scoring.json"),
