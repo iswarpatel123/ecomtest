@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "launch": 25,
+    "active": 20,
+    "durability": 15,
+    "youth": 10,
+    "refresh": 10,
+    "collation": 10,
+    "concepts": 10
+  },
+  "penalties": {
+    "supplement_claims": 5
+  },
+  "tier_cutoffs": { "T1": 0.80, "T2": 0.50 },
+  "profile_cutoffs": {
+    "volume_churner": 60,
+    "active_tester": 15,
+    "focused_collation": 15,
+    "plateau_days": 45
+  }
+}
