@@ -20,12 +20,28 @@ app.config.timestamp_*.js
 *.launch
 .settings/
 
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
 # Temp
 gitignore
 
 # Test harness
 test-harness/node_modules
 test-harness/.env
+
+# Run artifacts (recreated by the pipeline; never commit raw pulls)
+finder_parts/
+snapshots/
+runs/
+*_rejected.csv
+candidate_pool.*
+ranked_candidates.*
+young_stores.*
+_smoke_*
 
 # System Files
 .DS_Store
