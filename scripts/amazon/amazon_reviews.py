@@ -7,7 +7,7 @@ Amazon serves a CAPTCHA. This script fetches ONE page with max 3 attempts
 and a hard timeout, then parses with the same BeautifulSoup hooks.
 
 Usage:
-    venv/Scripts/python scripts/amazon_reviews.py B0D4DFQTMJ --output amz_reviews_loop.json
+    venv/Scripts/python scripts/amazon/amazon_reviews.py B0D4DFQTMJ --output amz_reviews_loop.json
 """
 import argparse
 import json

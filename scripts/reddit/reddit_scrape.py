@@ -5,8 +5,8 @@ Creds from env (.env):
     REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT
 
 Usage:
-    venv/Scripts/python scripts/reddit_scrape.py "earplugs sleep" --subreddits AskReddit sleep --limit 20 --output reddit_sleep.json
-    venv/Scripts/python scripts/reddit_scrape.py "Loop Earplugs" --mode subreddit --subreddits tinnitus misophonia --limit 20
+    venv/Scripts/python scripts/reddit/reddit_scrape.py "earplugs sleep" --subreddits AskReddit sleep --limit 20 --output reddit_sleep.json
+    venv/Scripts/python scripts/reddit/reddit_scrape.py "Loop Earplugs" --mode subreddit --subreddits tinnitus misophonia --limit 20
 """
 import argparse
 import json

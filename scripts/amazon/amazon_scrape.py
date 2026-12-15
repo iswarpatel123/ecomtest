@@ -6,7 +6,7 @@ Amzpy's search_products() sometimes gets a hollow page from Amazon
 session until containers parse or attempts run out.
 
 Usage:
-    venv/Scripts/python scripts/amazon_scrape.py "sleep earplugs" --pages 2 --output amz_sleep.json
+    venv/Scripts/python scripts/amazon/amazon_scrape.py "sleep earplugs" --pages 2 --output amz_sleep.json
 """
 import argparse
 import json
