@@ -173,11 +173,11 @@ def calibrate(rows, outcomes_csv, cfg, config_path, apply):
 
 def main():
     ap = argparse.ArgumentParser(description="Relative scaling ranker (no ad ceiling)")
-    ap.add_argument("--pool", help="candidate_pool.json from find_young_stores.py")
+    ap.add_argument("--pool", default=str(ROOT / "scripts" / "young_stores" / "candidate_pool.json"), help="candidate_pool.json from find_young_stores.py")
     ap.add_argument("--dir", nargs="+",
-                    default=["finder_parts/pages/*.json"],
+                    default=[str(ROOT / "scripts" / "young_stores" / "finder_parts" / "pages" / "*.json")],
                     help="Fallback: cached page pulls to rank directly")
-    ap.add_argument("--out", default="ranked_candidates", help="Output basename")
+    ap.add_argument("--out", default=str(ROOT / "scripts" / "young_stores" / "ranked_candidates"), help="Output basename")
     ap.add_argument("--config", default=str(ROOT / "config" / "scoring.json"),
                     help="Weights/penalties config")
     ap.add_argument("--outcomes", help="decisions.csv with columns match,outcome to calibrate on")
@@ -262,10 +262,10 @@ def main():
     t = Counter(r["tier"] for r in ranked)
     md = [f"# Ranked candidates ({t.get('T1', 0)} T1 / {t.get('T2', 0)} T2 / "
           f"{t.get('T3', 0)} T3 / {len(parked)} parked)", "",
-          "| tier | score | profile | active | launch30 | refresh | concepts | maxColl | age mo | brand | store |",
+          "| tier | score | page_id | profile | active | launch30 | refresh | concepts | maxColl | age mo | brand | store |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in (ranked + parked):
-        md.append(f"| {r.get('tier', '-')} | {r['score']} | {r['profile']} | {r['active_ads']} | "
+        md.append(f"| {r.get('tier', '-')} | {r['score']} | {r.get('page_id', '')} | {r['profile']} | {r['active_ads']} | "
                   f"{r.get('launch_30d')} | {r['refresh_ratio']} | {r['distinct_concepts']} | "
                   f"{r['max_collation']} | {r.get('age_months')} | {r['page_name'][:26]} | "
                   f"{(r.get('store_link') or '')[:38]} |")

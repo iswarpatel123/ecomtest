@@ -196,6 +196,12 @@ real test results, not trusted as fixed.
   advertisers (Boston Scientific, Medtronic, Always Discreet) — 0 passable candidates.
   `tooth whitening` returned a volume churner with 8 distinct concepts across 219
   active ads (DCO spam, not 8 tested angles). Cheap to learn, so sweep broadly.
+- **Relevancy and impressions order are identical for these sweeps.** On sampled
+  keywords (neck pain relief, snoring solution, bunion) at n=30–100, `--sort-by
+  impressions` and `--sort-by relevancy` returned the same ad ids in the same order,
+  so the second pass adds no new pages on the current data.
+
+---
 - **Niches already swept** (don't repeat blindly): back pain, bunion, carpal tunnel,
   double chin, eye bags, hair loss, jaw pain, knee pain, magnesium spray, neck pain,
   pet hair, plantar fasciitis, posture, sciatica, sleep earplugs, snoring, stretch
@@ -225,31 +231,23 @@ real test results, not trusted as fixed.
 
 ## 6. Future work, in priority order
 
-1. **Relevancy-sorted second pass (next).** The collector supports
-   `--sort-by {relevancy,impressions}`; the finder currently uses the default
-   impressions order only. Run each keyword twice and merge: the relevancy order
-   surfaces different pages for the same budget. Expected effect: the ≥2-hit page
-   count rises well above 18/308, so the same `--top-n` budget yields a bigger pool.
-   Implementation: add `--sort-by both|impressions|relevancy` to the finder, key the
-   sweep cache by sort order, dedupe ads by id when merging. Cheaper fallback:
-   `--min-hits 1` with an explicit `--max-pages` budget.
-2. **De-censor the launch probe** on already-cached rows (`--refresh`), then check
+1. **De-censor the launch probe** on already-cached rows (`--refresh`), then check
    whether the T1 order changes.
-3. **Snapshot ledger.** Weekly pull of the shortlist into `snapshots/<date>/pages/`,
+2. **Snapshot ledger.** Weekly pull of the shortlist into `snapshots/<date>/pages/`,
    then rank on deltas: active growth, launches vs kills, survival of previously
    observed winners. The only way to know a brand is *scaling*, not just alive.
-4. **Product × country unit of analysis.** Resolve the hero PDP from the PDP share,
+3. **Product × country unit of analysis.** Resolve the hero PDP from the PDP share,
    then sweep `-c GB/CA/AU/NL` for the same keyword to measure whether the launch
    market is already served. A page can be a good lead while every product on it is a
    bad test.
-5. **Stage-3 evidence gates** (the ones that actually decide spend):
+4. **Stage-3 evidence gates** (the ones that actually decide spend):
    Shopify `/products.json` for AOV, bundles and product age · Wayback CDX / RDAP for
    domain age · Google Ads Transparency by canonical domain for cross-channel proof
    and target-market competitors · Amazon same-product price ceiling · claims and
    compliance screen · supplier availability and landed cost vs target CPA.
-6. **Outcome calibration loop.** Log `match,outcome` for every brand actually tested
+5. **Outcome calibration loop.** Log `match,outcome` for every brand actually tested
    and run `--outcomes … --apply`; track T1 precision, not candidate count.
-7. **Resolve `dest_type: unknown`** by following one redirect level for top-N only,
+6. **Resolve `dest_type: unknown`** by following one redirect level for top-N only,
    and resolve advertorial → real store domain the same way.
 
 ---

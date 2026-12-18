@@ -215,7 +215,7 @@ def page_metrics(ads, launch_30d, now):
     )
 
 
-def not_us_reason(m, ads, min_age_days, max_age_mo, min_active):
+def not_us_reason(m, ads, min_age_mo, max_age_mo, min_active):
     """"Categorically not a young brand running ads." Empty string = keep it.
 
     Only mechanical rules. No category/name guessing - those come back as
@@ -247,12 +247,12 @@ def main():
     ap.add_argument("--country", default="US", help="Two-letter country (default US)")
     ap.add_argument("--min-active", type=int, default=1,
                     help="Drop only below this many active ads (default 1 = only fully dead pages)")
-    ap.add_argument("--min-age-days", type=int, default=21, help="Reject brands younger than this (default 21)")
-    ap.add_argument("--max-age-mo", type=float, default=36, help="Reject brands older than this (default 36)")
+    ap.add_argument("--min-age-mo", type=float, default=3.0, help="Reject brands younger than this in months (default 3)")
+    ap.add_argument("--max-age-mo", type=float, default=24.0, help="Reject brands older than this in months (default 24)")
     ap.add_argument("--cache-days", type=int, default=7, help="Reuse cached pulls younger than this (default 7)")
     ap.add_argument("--refresh", action="store_true", help="Ignore cache, re-pull everything")
     ap.add_argument("--no-launch-probe", action="store_true", help="Skip the extra 30d launch-velocity call")
-    ap.add_argument("--out", default="candidate_pool", help="Output basename")
+    ap.add_argument("--out", default=str(ROOT / "scripts" / "young_stores" / "candidate_pool"), help="Output basename")
     args = ap.parse_args()
 
     kws = args.keywords or []
@@ -263,7 +263,7 @@ def main():
     kws = kws or DEFAULT_KEYWORDS
 
     now = datetime.now(timezone.utc)
-    root = ROOT / "finder_parts"
+    root = ROOT / "scripts" / "young_stores" / "finder_parts"
     sweeps, pages = root / "sweeps", root / "pages"
     sweeps.mkdir(parents=True, exist_ok=True)
     pages.mkdir(parents=True, exist_ok=True)
@@ -339,7 +339,7 @@ def main():
         m["launch_30d_capped"] = bool(launch_30d is not None and launch_30d >= 300)
         m.update(page_id=pid, page_name=names.get(pid, ""), keyword_hits=hit_count,
                  keywords=",".join(sorted({a.get("_kw", "") for a in ads if a.get("_kw")}))[:60])
-        reason = not_us_reason(m, ads, args.min_age_days, args.max_age_mo, args.min_active)
+        reason = not_us_reason(m, ads, args.min_age_mo, args.max_age_mo, args.min_active)
         if reason:
             rejected.append({**{k: m.get(k) for k in ("page_id", "page_name", "store_link",
                                                       "active_ads", "age_months", "launch_30d")},
@@ -364,10 +364,10 @@ def main():
     md = [f"# Candidate pool ({args.country})", "",
           f"{len(kws)} keywords | {len(all_ads)} swept ads | {len(pool)} kept | "
           f"{len(rejected)} rejected as definitely-not-us", "",
-          "| active | launch/30d | age | concepts | maxColl | dest_type | brand | store |",
+          "| page_id | active | launch/30d | age | concepts | maxColl | dest_type | brand | store |",
           "|---|---|---|---|---|---|---|---|"]
     for r in pool:
-        md.append(f"| {r['active_ads']} | {r['launch_30d']} | {r['age_months']} | "
+        md.append(f"| {r['page_id']} | {r['active_ads']} | {r['launch_30d']} | {r['age_months']} | "
                   f"{r['distinct_concepts']} | {r['max_collation']} | {r.get('dest_type','')} | "
                   f"{r['page_name'][:26]} | {r['store_link']} |")
     Path(f"{args.out}.md").write_text("\n".join(md), encoding="utf-8")

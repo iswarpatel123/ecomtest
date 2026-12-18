@@ -1,0 +1,23 @@
+Minimize agentic turns and tool calls. bash can execute multiple shell commands in a single invocation.
+
+When multiple shell commands are independent or their execution order is already known, combine them into a single bash invocation rather than making separate tool calls.
+
+Parralize independent operations use shell background jobs (`&`) and `wait` to execute them concurrently.
+
+Sequential chaining for dependent operations. Use `&&`
+
+Combine repository exploration.  When investigating a codebase, gather relevant information in batches: directory structure, package manifests, configuration files, source files, Git status, and recent commits.
+
+Use temporary scripts for complex workflows. When a task requires multiple predictable shell operations, write a temporary script and execute it in one tool call instead of making repeated calls.
+
+Avoid unnecessary tool calls for information already available. Reuse command output.
+
+Don't sacrifice correctness for batching. If an operation's result determines what command should run next, inspect the result before proceeding. Don't chain speculative commands or assume their outputs.
+
+Group implementation, testing, and verification commands where possible, but inspect failures before deciding how to recover.
+
+Don't suppress errors or use constructs that make failed commands appear successful. When running parallel jobs, collect and propagate their exit codes.
+
+Prefer fewer, more informative tool calls.Before invoking bash, consider whether the required work can be accomplished in one well-structured invocation.
+
+Your objective is to maximize useful work per tool call while maintaining correctness, observability, and reliability.
