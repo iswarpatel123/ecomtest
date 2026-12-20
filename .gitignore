@@ -44,6 +44,10 @@ candidate_pool.*
 ranked_candidates.*
 young_stores.*
 _smoke_*
+product_extractor/products/
+scripts/product_extractor/products/
+shopify_output/
+scripts/shopify_output/
 
 # Editors and IDEs
 .idea/
@@ -57,3 +61,8 @@ Thumbs.db
 # CJ Sourcing Output
 scripts/CJ/sourcing_output/
 scripts/sourcing_output/
+
+# Readonly / external site clones
+ecomwebsite_readonly/
+@ecomwebsite_readonly/
+
