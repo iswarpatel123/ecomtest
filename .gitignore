@@ -53,3 +53,7 @@ _smoke_*
 # System Files
 .DS_Store
 Thumbs.db
+
+# CJ Sourcing Output
+scripts/CJ/sourcing_output/
+scripts/sourcing_output/

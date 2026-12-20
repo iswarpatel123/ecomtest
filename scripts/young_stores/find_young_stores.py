@@ -32,6 +32,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -79,6 +80,7 @@ def registrable(host):
 
 def run_cmd(args, timeout, out_path):
     """Run the collector; never read a stale file."""
+    time.sleep(3)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     if out_path.exists():
         out_path.unlink()
